@@ -8,14 +8,14 @@ input/day%.in:
 	./fetch.sh $*
 
 src/day%.java:
-	DAY=$* envsubst < src/template.java > $@
+	DAY=$* envsubst < src/template > $@
 
 $(DAYS): %: src/day%.java input/day%.in
-	javac src/day$*.java -d out/
+	javac src/day$*.java lib/**/*.java -d out/
 	java -cp out/ day$*
 
 all: $(patsubst src/day%.java, input/day%.in, $(wildcard src/day*.java))
-	javac src/day*.java -d out/
+	javac src/day*.java lib/**/*.java -d out/
 	for day in $(DAYS); do java -cp out/ day$$day; done
 
 help:
